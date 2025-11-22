@@ -9,6 +9,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float _moveSpeed;
     [SerializeField] private float _jumpPower;
     [SerializeField] private Rigidbody2D _rigidbody;
+    [SerializeField] private Turner _turner;
 
     private void Update()
     {
@@ -19,8 +20,9 @@ public class PlayerMovement : MonoBehaviour
     private void Move()
     {
         float direction = Input.GetAxis(Horizontal);
-        float distance = direction * _moveSpeed * Time.deltaTime;
-        transform.Translate(distance * Vector3.right);
+        _turner.CheckTurn(direction);
+        float distance = Mathf.Abs(direction) * _moveSpeed * Time.deltaTime;
+        transform.Translate(distance * Vector2.right);
     }
 
     private void Jump()
@@ -29,7 +31,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (direction > 0 && _rigidbody.velocity.y == 0)
         {
-            _rigidbody.velocity = Vector3.up * _jumpPower;
+            _rigidbody.velocity = Vector2.up * _jumpPower;
         }
     }
 }
