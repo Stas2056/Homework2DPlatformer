@@ -31,7 +31,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (direction > 0 && _rigidbody.velocity.y == 0)
         {
-            _rigidbody.velocity = Vector2.up * _jumpPower;
+            _rigidbody.velocity = Vector2.up * _jumpPower; //addforce
         }
     }
 }

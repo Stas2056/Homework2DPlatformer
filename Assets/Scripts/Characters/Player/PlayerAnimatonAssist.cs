@@ -9,6 +9,6 @@ public class PlayerAnimatonAssist : MonoBehaviour
     void Update()
     {
         _animator.SetFloat("horizontalSpeed", Input.GetAxis("Horizontal"));
-        _animator.SetFloat("verticalSpeed", _rigidbody.velocity.y);    
+        _animator.SetFloat("verticalSpeed", _rigidbody.velocity.y);     //в доп сайте с инфой есть раздел как правильно настроить аниматор
     }
 }
