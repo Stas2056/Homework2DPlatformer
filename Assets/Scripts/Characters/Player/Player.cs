@@ -1,18 +1,17 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Player : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+    [SerializeField] private GroundDetector _groundDetector;
+    [SerializeField] private InputReader _inputReader;
+    [SerializeField] private Mover _mover;
 
-    // Update is called once per frame
-    void Update()
+    private void FixedUpdate()
     {
-        
+        if (_inputReader.Direction != 0)
+            _mover.Move(_inputReader.Direction);
+
+        if (_inputReader.GetIsJump() && _groundDetector.IsGround)
+            _mover.Jump();
     }
 }
