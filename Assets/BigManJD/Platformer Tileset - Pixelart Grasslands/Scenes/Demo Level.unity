@@ -1725,7 +1725,7 @@ GameObject:
   m_Component:
   - component: {fileID: 759484932}
   m_Layer: 0
-  m_Name: Waypoint 2
+  m_Name: Waypoint 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2119,6 +2119,9 @@ GameObject:
   - component: {fileID: 1162696079}
   - component: {fileID: 1162696083}
   - component: {fileID: 1162696082}
+  - component: {fileID: 1162696087}
+  - component: {fileID: 1162696086}
+  - component: {fileID: 1162696085}
   - component: {fileID: 1162696084}
   m_Layer: 0
   m_Name: Enemy
@@ -2265,7 +2268,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDrag: 0
   m_AngularDrag: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 7
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -2286,13 +2289,53 @@ MonoBehaviour:
   m_GameObject: {fileID: 1162696078}
   m_Enabled: 1
   m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38c1b5775c59ffd4a9d2e395af0de15a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1162696085
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1162696078}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8f3c4e3feb1614f439a0d4f8da203808, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _waypoints:
   - {fileID: 1985324158}
   - {fileID: 759484932}
+--- !u!114 &1162696086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1162696078}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dde03fa7d5757e743a59ac1f4e8a0905, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
   _speed: 3
+  _rigidbody: {fileID: 1162696083}
+  _turner: {fileID: 1162696084}
+--- !u!114 &1162696087
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1162696078}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc15423ab782e9b4aa6a213302fa1a97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _patroller: {fileID: 1162696085}
+  _mover: {fileID: 1162696086}
 --- !u!1001 &1238391399
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10548,7 +10591,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1985324158}
   m_Layer: 0
-  m_Name: Waypoint 1
+  m_Name: Waypoint 0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10563,7 +10606,7 @@ Transform:
   m_GameObject: {fileID: 1985324157}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.26, y: -8.41, z: -3.6465437}
+  m_LocalPosition: {x: 2.26, y: -8.49, z: -3.6465437}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

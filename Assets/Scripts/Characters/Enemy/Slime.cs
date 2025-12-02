@@ -1,18 +1,16 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Slime : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+    [SerializeField] private Patroller _patroller;
+    [SerializeField] private EnemyMover _mover;
+    private bool _isPatrolling = true;
 
-    // Update is called once per frame
-    void Update()
+    private void FixedUpdate()
     {
-        
+        if (_isPatrolling)
+        {
+            _mover.Move(_patroller.TargetWaypoint);
+        }
     }
 }
