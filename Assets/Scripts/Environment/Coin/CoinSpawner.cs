@@ -2,18 +2,18 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
 
-public class Spawner : MonoBehaviour
+public class CoinSpawner : MonoBehaviour
 {
     [SerializeField] private float _delay = 2f;
-    [SerializeField] private List<SpawnPoint> _spawnPoints;
+    [SerializeField] private List<CoinSpawnPoint> _spawnPoints;
     private Coroutine _coroutine;
 
     private void Start()
     {
-        _coroutine = StartCoroutine(nameof(SpawnEnemy), _delay);
+        _coroutine = StartCoroutine(Spawn(_delay));
     }
 
-    private IEnumerator SpawnEnemy(float delay)
+    private IEnumerator Spawn(float delay)
     {
         var wait = new WaitForSeconds(delay);
         bool isWork = true;

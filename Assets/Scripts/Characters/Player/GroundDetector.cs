@@ -18,18 +18,3 @@ public class GroundDetector : MonoBehaviour
             _groundCounter--;
     }
 }
-
-public class CoinCollector : MonoBehaviour
-{
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        // if (collision.gameObject.TryGetComponent<Coin>(out _))
-        //IsGround = true;
-    }
-
-    private void OnCollisionExit2D(Collision2D collision)
-    {
-        //if (collision.gameObject.TryGetComponent<Coin>(out _))
-        //IsGround = false;
-    }
-}

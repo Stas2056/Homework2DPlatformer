@@ -8,8 +8,8 @@ public class EnemyMover : MonoBehaviour
 
     public void Move(Vector2 target)
     {
-        Vector2 direction = (target - (Vector2)transform.position);
-        _turner.CheckTurn(direction.x);
+        float direction = target.x - transform.position.x;
+        _turner.CheckTurn(direction);
         transform.position = Vector2.MoveTowards(transform.position, target, _speed * Time.deltaTime);
     }
 }

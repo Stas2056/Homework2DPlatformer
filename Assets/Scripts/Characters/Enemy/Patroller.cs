@@ -3,9 +3,9 @@ using UnityEngine;
 public class Patroller : MonoBehaviour
 {
     [SerializeField] private Transform[] _waypoints;
-    private bool _isPatrolling = true;
     private int _currentWaypoint = 0;
-    private float _tolerance = 0.1f;
+    private float _tolerance = 0.5f;
+    private bool _isPatrolling = true;
 
     public Vector2 TargetWaypoint { get { return _targetWaypoint; } }
 
