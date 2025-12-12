@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Follover : MonoBehaviour
+public class Follower : MonoBehaviour
 {
     [SerializeField] private Transform _target;
     [SerializeField] private int _speed = 10;

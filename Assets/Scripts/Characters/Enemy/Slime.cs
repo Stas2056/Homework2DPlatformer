@@ -1,16 +1,30 @@
 using UnityEngine;
 
+enum State { Patrol, Chase }
 public class Slime : MonoBehaviour
 {
     [SerializeField] private Patroller _patroller;
     [SerializeField] private EnemyMover _mover;
-    private bool _isPatrolling = true;
+    private State _currentState;
+
+    private void Start()
+    {
+        _currentState = State.Patrol;
+    }
 
     private void FixedUpdate()
     {
-        if (_isPatrolling)
+        switch (_currentState)
         {
-            _mover.Move(_patroller.TargetWaypoint);
+            case State.Patrol:
+                _mover.Move(_patroller.TargetWaypoint);
+                break;
+
+            case State.Chase:
+                break;
+
+            default:
+                break;
         }
     }
 }

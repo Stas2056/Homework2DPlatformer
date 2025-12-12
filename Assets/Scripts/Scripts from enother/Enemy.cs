@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    [SerializeField] private Follover _follover;
+    [SerializeField] private Follower _follover;
 
     public void Init(Transform target)
     {

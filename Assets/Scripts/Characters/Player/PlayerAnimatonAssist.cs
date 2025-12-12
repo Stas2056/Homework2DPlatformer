@@ -1,14 +1,22 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Animator))]
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerAnimatonAssist : MonoBehaviour
 {
-    [SerializeField] private Animator _animator;
     [SerializeField] private Rigidbody2D _rigidbody;
+    private Animator _animator;
+    private readonly int HorizontalSpeed = Animator.StringToHash(nameof(HorizontalSpeed));
+    private readonly int VerticalSpeed = Animator.StringToHash(nameof(VerticalSpeed));
 
-    void Update()
+    private void Start()
     {
-        _animator.SetFloat("horizontalSpeed", Input.GetAxis("Horizontal"));
-        _animator.SetFloat("verticalSpeed", _rigidbody.velocity.y);     //в доп сайте с инфой есть раздел как правильно настроить аниматор
+        _animator = GetComponent<Animator>();
+    }
+
+    private void Update()
+    {
+        _animator.SetFloat(HorizontalSpeed, _rigidbody.velocity.x);
+        _animator.SetFloat(VerticalSpeed, _rigidbody.velocity.y);
     }
 }
