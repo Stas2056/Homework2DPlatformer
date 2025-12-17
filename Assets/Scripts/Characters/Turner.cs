@@ -13,9 +13,9 @@ public class Turner : MonoBehaviour
         _isLeft = false;
     }
 
-    public void CheckTurn(float _direction)
+    public void TryTurn(float direction)
     {
-        if (_direction > 0 && _isLeft || _direction < 0 && _isRight)
+        if (direction > 0 && _isLeft || direction < 0 && _isRight)
         {
             Turn();
         }

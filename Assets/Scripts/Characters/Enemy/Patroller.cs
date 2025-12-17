@@ -15,7 +15,7 @@ public class Patroller : MonoBehaviour
     {
         if (_isPatrolling)
         {
-            if (Vector2.Distance(transform.position, _targetWaypoint) < _tolerance)
+            if (((Vector2)transform.position).IsEnoughClose(_targetWaypoint, _tolerance))
             {
                 _currentWaypoint = (_currentWaypoint + 1) % _waypoints.Length;
             }

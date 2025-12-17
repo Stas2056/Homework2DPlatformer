@@ -1,6 +1,5 @@
 using UnityEngine;
 
-enum State { Patrol, Chase }
 public class Slime : MonoBehaviour
 {
     [SerializeField] private Patroller _patroller;

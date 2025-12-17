@@ -1,8 +1,9 @@
 using UnityEngine;
+using static Constants;
 
 public class InputReader : MonoBehaviour
 {
-    public const string Horizontal = "Horizontal";
+    
 
     private bool _isJump;
 
@@ -10,9 +11,9 @@ public class InputReader : MonoBehaviour
 
     private void Update()
     {
-        Direction = Input.GetAxis(Horizontal);
+        Direction = Input.GetAxis(InputReaderParams.Horizontal);
 
-        if (Input.GetKeyDown(KeyCode.W))
+        if (Input.GetKeyDown(InputReaderParams.W))
             _isJump = true;
     }
 
